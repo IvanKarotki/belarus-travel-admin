@@ -185,7 +185,6 @@ function checks(p, t) {
   const n = card ? card.split(/(?<=[.!?])\s+/).filter(Boolean).length : 0;
   if (n > 4) out.push(["err", `В карточке ${n} предложений — нужно 1–3 вместе с «Чем ценно».`]);
   if (t.why.trim() && isWater(p)) out.push(["err", "У озёр, рек и водохранилищ «Чем ценно» не пишем — оставьте пустым."]);
-  if (t.history.trim() && !lines(t.sources).length) out.push(["err", "К истории нужны источники — ссылки, по которым писали."]);
   for (const s of lines(t.sources)) if (!/^https?:\/\//.test(s)) out.push(["err", `Источник должен быть ссылкой: «${s.slice(0, 40)}»`]);
   if (!out.length) out.push(["ok", "Всё в порядке."]);
   return out;
@@ -272,7 +271,7 @@ function editScreen(id) {
         <textarea id="history" rows="12">${esc(t.history)}</textarea>
         <label class="f">Интересные факты <span class="hint">— каждый с новой строки</span></label>
         <textarea id="facts" rows="5">${esc(t.facts)}</textarea>
-        <label class="f">Источники <span class="hint">— ссылки, по которым писали, каждая с новой строки</span></label>
+        <label class="f">Источники <span class="hint">— необязательно; ссылки, по которым писали, каждая с новой строки</span></label>
         <textarea id="sources" rows="3" placeholder="https://">${esc(t.sources)}</textarea>
         <ul class="checks" id="checks"></ul>
         <p id="saved" class="ok"></p>
