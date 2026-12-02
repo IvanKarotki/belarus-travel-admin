@@ -275,8 +275,12 @@ function editScreen(id) {
         <label class="f">Источники <span class="hint">— ссылки, по которым писали, каждая с новой строки</span></label>
         <textarea id="sources" rows="3" placeholder="https://">${esc(t.sources)}</textarea>
         <ul class="checks" id="checks"></ul>
-        <p class="hint">Пишите своими словами по фактам, не копируйте чужие тексты. Правки сохраняются в этом браузере сразу; автору они уйдут по кнопке «Отправить автору» вверху.</p>
-        <button class="ghost" id="reset" ${drafts[id] ? "" : "hidden"}>Отменить мои правки этого места</button>
+        <p id="saved" class="ok"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="sendHere">Отправить автору</button>
+          <button class="ghost" id="reset" ${drafts[id] ? "" : "hidden"}>Отменить мои правки этого места</button>
+        </div>
+        <p class="hint">Пишите своими словами по фактам, не копируйте чужие тексты. Отдельно сохранять не нужно: всё, что вы пишете, сразу запоминается в этом браузере. Когда закончите (одно место или несколько), нажмите «Отправить автору» — автор посмотрит и примет правки.</p>
       </div>
       <div class="phone">
         <div class="bar"><button data-v="card">Карточка</button><button data-v="detail">Подробнее</button></div>
@@ -284,9 +288,13 @@ function editScreen(id) {
       </div>
     </div>`;
   $("#back").onclick = () => { location.hash = ""; };
+  $("#sendHere").onclick = send;
   const read = () => ({short: $("#short").value, why: water ? "" : $("#why").value, history: $("#history").value, facts: $("#facts").value, sources: $("#sources").value});
   const refresh = () => {
     const now = read();
+    const n = Object.keys(drafts).length;
+    $("#saved").textContent = drafts[id] ? `✓ Сохранено в браузере. Не отправлено мест: ${n}` : (n ? `Не отправлено мест: ${n}` : "");
+    $("#sendHere").hidden = !n;
     $("#checks").innerHTML = checks(p, now).map(([k, m]) => `<li class="${k}">${k === "ok" ? "✓" : "⚠"} ${esc(m)}</li>`).join("");
     drawPhone(p, now);
   };
