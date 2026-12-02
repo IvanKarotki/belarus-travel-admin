@@ -130,6 +130,10 @@ async function decryptToken(blob, password) {
 let TOKEN = store.get("bt-token");
 async function gh(path, opts = {}, raw = false) {
   const r = await fetch("https://api.github.com" + path, {
+    // No browser cache: the same address comes raw (the list) and as JSON
+    // with the file's sha (saving) — a cached raw copy broke saving
+    // (author, 2026-12-02).
+    cache: "no-store",
     ...opts,
     headers: {
       Authorization: "Bearer " + TOKEN,
@@ -359,7 +363,8 @@ async function send() {
   try {
     const mainRef = await gh(`/repos/${REPO}/git/ref/heads/main`);
     const file = await gh(`/repos/${REPO}/contents/${FILES.texts}?ref=main`);
-    const data = JSON.parse(b64ToUtf8(file.content));
+    // The text itself raw (the JSON "content" is empty for big files).
+    const data = JSON.parse(file.content ? b64ToUtf8(file.content) : await fileText(FILES.texts));
     for (const id of ids) {
       const t = drafts[id], old = data.places[id] || {};
       const next = {short: {ru: t.short.trim()}};
