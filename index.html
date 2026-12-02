@@ -81,7 +81,7 @@ a{color:var(--green)}
     <button data-tab="routes">Маршруты</button>
   </div>
   <span id="pending" class="hint"></span>
-  <button id="send" hidden>Отправить автору</button>
+  <button id="send" hidden>Сохранить</button>
   <button id="logout" class="plain" hidden>Выйти</button>
 </header>
 <main id="main"><p class="hint">Загрузка…</p></main>
@@ -205,7 +205,7 @@ let tab = "points", query = store.get("bt-query", ""), cat = "", only = "";
 
 function showPending() {
   const n = Object.keys(drafts).length;
-  $("#pending").textContent = n ? `Не отправлено: ${n}` : "";
+  $("#pending").textContent = n ? `Не сохранено мест: ${n}` : "";
   $("#send").hidden = !n || !TOKEN;
 }
 
@@ -219,7 +219,7 @@ function listScreen() {
         <option value="">Все места</option>
         <option value="none" ${only === "none" ? "selected" : ""}>Без текста</option>
         <option value="nohist" ${only === "nohist" ? "selected" : ""}>Без истории</option>
-        <option value="draft" ${only === "draft" ? "selected" : ""}>Мои неотправленные</option>
+        <option value="draft" ${only === "draft" ? "selected" : ""}>Не сохранённые</option>
       </select>
     </div>
     <div id="count" class="hint"></div><div id="rows"></div>`;
@@ -239,7 +239,7 @@ function listScreen() {
       return `<div class="row" data-id="${p.id}">
         <span class="tile" style="background:${catOf(p).color}"></span>
         <div class="n"><div>${esc(nameOf(p))}</div><div class="a">${esc(addressOf(p))}</div></div>
-        ${drafts[p.id] ? '<span class="badge d">не отправлено</span>' : ""}
+        ${drafts[p.id] ? '<span class="badge d">не сохранено</span>' : ""}
         ${t?.history ? '<span class="badge g">история</span>' : t?.short ? '<span class="badge g">коротко</span>' : '<span class="badge">нет текста</span>'}
       </div>`;
     }).join("");
@@ -276,10 +276,10 @@ function editScreen(id) {
         <ul class="checks" id="checks"></ul>
         <p id="saved" class="ok"></p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button id="sendHere">Отправить автору</button>
+          <button id="sendHere">Сохранить</button>
           <button class="ghost" id="reset" ${drafts[id] ? "" : "hidden"}>Отменить мои правки этого места</button>
         </div>
-        <p class="hint">Пишите своими словами по фактам, не копируйте чужие тексты. Отдельно сохранять не нужно: всё, что вы пишете, сразу запоминается в этом браузере. Когда закончите (одно место или несколько), нажмите «Отправить автору» — автор посмотрит и примет правки.</p>
+        <p class="hint">Пишите своими словами по фактам, не копируйте чужие тексты. Когда закончите — нажмите «Сохранить». Если закрыть страницу раньше, написанное не пропадёт.</p>
       </div>
       <div class="phone">
         <div class="bar"><button data-v="card">Карточка</button><button data-v="detail">Подробнее</button></div>
@@ -292,7 +292,7 @@ function editScreen(id) {
   const refresh = () => {
     const now = read();
     const n = Object.keys(drafts).length;
-    $("#saved").textContent = drafts[id] ? `✓ Сохранено в браузере. Не отправлено мест: ${n}` : (n ? `Не отправлено мест: ${n}` : "");
+    $("#saved").textContent = n ? `Не сохранено мест: ${n}` : "";
     $("#sendHere").hidden = !n;
     $("#checks").innerHTML = checks(p, now).map(([k, m]) => `<li class="${k}">${k === "ok" ? "✓" : "⚠"} ${esc(m)}</li>`).join("");
     drawPhone(p, now);
@@ -349,13 +349,13 @@ async function send() {
   const ids = Object.keys(drafts);
   const bad = ids.filter(id => checks(D.byId[id], drafts[id]).some(([k]) => k === "err"));
   if (bad.length) {
-    alert("Пока нельзя отправить — исправьте:\n\n" + bad.map(id => "• " + nameOf(D.byId[id]) + ":\n" +
+    alert("Пока нельзя сохранить — исправьте:\n\n" + bad.map(id => "• " + nameOf(D.byId[id]) + ":\n" +
       checks(D.byId[id], drafts[id]).filter(([k]) => k === "err").map(([, m]) => "   – " + m).join("\n")).join("\n"));
     return;
   }
-  const who = store.get("bt-name") || prompt("Как вас подписать в правках? (имя)") || "";
-  if (who) store.set("bt-name", who);
-  const btn = $("#send"); btn.disabled = true; btn.textContent = "Отправляю…";
+  // No name asked (author, 2026-12-02: «не важно, кто сохранил»).
+  const btns = ["#send", "#sendHere"].map(s => $(s)).filter(Boolean);
+  btns.forEach(b => { b.disabled = true; b.textContent = "Сохраняю…"; });
   try {
     const mainRef = await gh(`/repos/${REPO}/git/ref/heads/main`);
     const file = await gh(`/repos/${REPO}/contents/${FILES.texts}?ref=main`);
@@ -382,16 +382,16 @@ async function send() {
     const pr = await gh(`/repos/${REPO}/pulls`, {method: "POST", body: JSON.stringify({
       title: `Тексты из админки: ${names.slice(0, 3).join(", ")}${names.length > 3 ? ` и ещё ${names.length - 3}` : ""}`,
       head: branch, base: "main",
-      body: `Правка из админки${who ? " — " + who : ""}.\n\n` + ids.map(id => `- ${nameOf(D.byId[id])} (\`${id}\`)`).join("\n") +
+      body: "Правка из админки.\n\n" + ids.map(id => `- ${nameOf(D.byId[id])} (\`${id}\`)`).join("\n") +
         "\n\nПосле слияния: `python tools/texts/build_texts.py` (или ночная работа сделает это сама).",
     })});
     for (const id of ids) D.texts[id] = data.places[id];
     drafts = {}; saveDrafts();
-    alert("Отправлено! Автор посмотрит и примет правки.\n" + pr.html_url);
+    alert("Сохранено!"); void pr;
     route();
   } catch (e) {
-    alert("Не получилось отправить. Правки сохранены в браузере, попробуйте позже.\n\n" + e.message);
-  } finally { btn.disabled = false; btn.textContent = "Отправить автору"; }
+    alert("Не получилось сохранить (нет интернета?). Написанное не пропало — попробуйте позже.\n\n" + e.message);
+  } finally { btns.forEach(b => { b.disabled = false; b.textContent = "Сохранить"; }); }
 }
 
 // ---- sign-in and the author's set-up -----------------------------------------------
@@ -464,7 +464,7 @@ if (location.hash.startsWith("#k=")) { store.set("bt-key", location.hash.slice(3
 window.addEventListener("hashchange", () => { if (location.hash === "#setup") setupScreen(); else if (TOKEN) route(); });
 $("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.tab; $("#tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); if (tab === "points") location.hash = ""; route(); };
 $("#send").onclick = send;
-$("#logout").onclick = () => { if (confirm("Выйти? Неотправленные правки останутся в этом браузере.")) { store.del("bt-token"); TOKEN = null; location.reload(); } };
+$("#logout").onclick = () => { if (confirm("Выйти? Несохранённое останется в этом браузере.")) { store.del("bt-token"); TOKEN = null; location.reload(); } };
 if (location.hash === "#setup") setupScreen(); else start();
 </script>
 </body>
