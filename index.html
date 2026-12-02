@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Тексты о местах</title>
+<!-- The admin of belarus-travel (author, 2026-12-02): a helper writes the texts
+     about places and sees them on a phone mock-up; "Send" makes a pull request
+     to the private repository for the author to accept. Sign-in: a password
+     that decrypts the author's GitHub key from the link he sends (#k=…); the key
+     never sits in this page or its repository. Source: admin/ in belarus-travel,
+     published to the public belarus-travel-admin (docs/10-admin.md). -->
+<style>
+:root{--green:#00A86B;--green-bg:#E3F6EC;--green-dark:#0B6B47;--text:#111417;--muted:#6B7680;--line:#E6EAED;--bg:#F7F9FA;--card:#fff;--err:#C62828}
+@media (prefers-color-scheme: dark){:root{--green:#2FD08F;--green-bg:#123D2C;--green-dark:#9FF0C8;--text:#E8ECEF;--muted:#9AA5AF;--line:#2A3036;--bg:#111417;--card:#1A1F24;--err:#FF6B6B}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}
+main{max-width:1200px;margin:0 auto;padding:16px}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:10px 16px;background:var(--green);color:#fff;cursor:pointer}
+button.ghost{background:var(--green-bg);color:var(--green-dark)}
+button.plain{background:none;color:var(--green);padding:6px 8px}
+button:disabled{opacity:.5;cursor:default}
+input,textarea,select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}
+textarea{resize:vertical;min-height:80px}
+label.f{display:block;font-weight:600;margin:14px 0 4px}
+.hint{color:var(--muted);font-size:14px;font-weight:400}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:480px;margin:40px auto}
+.err{color:var(--err)}
+.ok{color:var(--green-dark)}
+.tabs{display:flex;gap:8px}
+.tabs button{background:none;color:var(--muted);padding:6px 10px}
+.tabs button.on{background:var(--green-bg);color:var(--green-dark)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input{flex:1;min-width:200px}
+.filters select{width:auto}
+.row{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:var(--green-bg)}
+.tile{width:36px;height:36px;border-radius:10px;flex:none}
+.row .n{flex:1;min-width:0}
+.row .a{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:12px;border-radius:8px;padding:2px 8px;background:var(--line);color:var(--muted);white-space:nowrap}
+.badge.g{background:var(--green-bg);color:var(--green-dark)}
+.badge.d{background:#FFF3CD;color:#7A5B00}
+.edit{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media (max-width:860px){.edit{grid-template-columns:1fr}.phone{margin:0 auto}}
+.checks{margin:12px 0;padding:0;list-style:none}
+.checks li{font-size:14px}
+.phone{position:sticky;top:76px;width:330px;height:660px;border:10px solid #222;border-radius:40px;background:#fff;color:#111417;overflow:hidden;display:flex;flex-direction:column}
+.phone .bar{display:flex;justify-content:center;gap:4px;padding:8px;background:#F0F3F5}
+.phone .bar button{padding:4px 10px;font-size:13px;background:none;color:#6B7680}
+.phone .bar button.on{background:#E3F6EC;color:#0B6B47}
+.screen{flex:1;overflow-y:auto;font-size:14px;line-height:1.45}
+.map{height:170px;background:linear-gradient(135deg,#e8efe4,#dfe9f2)}
+.sheet{background:#fff;border-radius:20px 20px 0 0;margin-top:-20px;position:relative;padding:14px 16px 24px}
+.sheet .grip{width:36px;height:4px;border-radius:2px;background:#C9D0D6;margin:0 auto 10px}
+.cover{width:100%;height:160px;object-fit:cover;border-radius:16px;display:block;margin-bottom:10px;background:#E1E6EA}
+.ttl{display:flex;gap:8px;align-items:flex-start;font-size:19px;font-weight:700;line-height:1.25}
+.ttl .tile{width:28px;height:28px;border-radius:8px}
+.addr{color:#6B7680;font-size:13px;margin:4px 0 0}
+.more{display:flex;gap:8px;align-items:center;color:#00A86B;margin-top:6px;font-weight:600}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btns span{flex:1;text-align:center;border-radius:12px;padding:9px;background:#00A86B;color:#fff;font-weight:600}
+.btns span+span{background:#E3F6EC;color:#0B6B47}
+.detail{padding:12px 16px 24px}
+.detail h3{font-size:16px;margin:16px 0 6px}
+.detail .top{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px;padding:4px 0 8px}
+.muted{color:#6B7680;font-size:13px}
+.empty{color:#9AA5AF;font-style:italic}
+a{color:var(--green)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Тексты о местах</h1>
+  <div class="tabs" id="tabs" hidden>
+    <button data-tab="points" class="on">Точки</button>
+    <button data-tab="routes">Маршруты</button>
+  </div>
+  <span id="pending" class="hint"></span>
+  <button id="send" hidden>Отправить автору</button>
+  <button id="logout" class="plain" hidden>Выйти</button>
+</header>
+<main id="main"><p class="hint">Загрузка…</p></main>
+
+<script>
+"use strict";
+const REPO = "IvanKarotki/belarus-travel";
+const FILES = {
+  points: "app/assets/data/points.geojson",
+  categories: "app/assets/data/categories.json",
+  texts: "data/curated/place-texts.json",
+  covers: "app/assets/photos/covers.json",
+};
+const WORDS_PER_MINUTE = 180; // as tools/texts/build_texts.py
+const WATER = /[Оо]зер|водохранилищ|[Мм]оре|[Кк]анал|[Рр]ека/; // no "why" for water
+const ITERATIONS = 600000;
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const store = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+// ---- the key: encrypted with the password, carried in the link ----------
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+async function keyFrom(password, salt) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name: "PBKDF2", salt, iterations: ITERATIONS, hash: "SHA-256"}, base,
+    {name: "AES-GCM", length: 256}, false, ["encrypt", "decrypt"]);
+}
+async function encryptToken(token, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const c = await crypto.subtle.encrypt({name: "AES-GCM", iv}, await keyFrom(password, salt), new TextEncoder().encode(token));
+  return [b64u(salt), b64u(iv), b64u(c)].join(".");
+}
+async function decryptToken(blob, password) {
+  const [s, i, c] = blob.split(".").map(unb64u);
+  const plain = await crypto.subtle.decrypt({name: "AES-GCM", iv: i}, await keyFrom(password, s), c);
+  return new TextDecoder().decode(plain);
+}
+
+// ---- GitHub ---------------------------------------------------------------
+let TOKEN = store.get("bt-token");
+async function gh(path, opts = {}, raw = false) {
+  const r = await fetch("https://api.github.com" + path, {
+    ...opts,
+    headers: {
+      Authorization: "Bearer " + TOKEN,
+      Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(opts.body ? {"Content-Type": "application/json"} : {}),
+    },
+  });
+  if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return raw === "blob" ? r.blob() : raw ? r.text() : r.json();
+}
+const fileText = path => gh(`/repos/${REPO}/contents/${path}?ref=main`, {}, true);
+const utf8ToB64 = s => { const b = new TextEncoder().encode(s); let out = ""; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(out); };
+const b64ToUtf8 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+
+// ---- data -----------------------------------------------------------------
+const D = {points: [], byId: {}, cats: {}, texts: {}, covers: {}};
+let drafts = store.get("bt-drafts", {});
+const saveDrafts = () => { store.set("bt-drafts", drafts); showPending(); };
+
+async function loadData() {
+  const [points, cats, texts, covers] = await Promise.all(Object.values(FILES).map(fileText));
+  D.points = JSON.parse(points).features.map(f => f.properties);
+  D.byId = Object.fromEntries(D.points.map(p => [p.id, p]));
+  D.cats = Object.fromEntries(JSON.parse(cats).categories.map(c => [c.id, c]));
+  D.texts = JSON.parse(texts).places;
+  D.covers = JSON.parse(covers).photos;
+}
+const catOf = p => D.cats[p.categories?.[0]] || {name: {ru: "—"}, color: "#9E9E9E"};
+const nameOf = p => p.name?.ru || p.id;
+const addressOf = p => p.attributes?.address || "";
+const isWater = p => WATER.test(nameOf(p));
+
+/** What the editor shows: the unsent draft, else the text in the repository. */
+function current(id) {
+  if (drafts[id]) return drafts[id];
+  const t = D.texts[id] || {};
+  return {
+    short: t.short?.ru || "", why: t.why?.ru || "", history: t.history?.ru || "",
+    facts: (t.facts || []).map(f => f.ru).join("\n"), sources: (t.sources || []).join("\n"),
+  };
+}
+const words = t => [t.short, t.why, t.history, t.facts].join(" ").split(/\s+/).filter(Boolean).length;
+const minutes = t => Math.max(1, Math.ceil(words(t) / WORDS_PER_MINUTE));
+const lines = s => s.split("\n").map(x => x.trim()).filter(Boolean);
+const paragraphs = s => s.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+
+/** The checks of tools/texts/build_texts.py, in words for the helper. */
+function checks(p, t) {
+  const out = [];
+  if (!t.short.trim()) out.push(["err", "Нужен текст «Коротко» — что это за место."]);
+  const card = (t.short + " " + t.why).trim();
+  const n = card ? card.split(/(?<=[.!?])\s+/).filter(Boolean).length : 0;
+  if (n > 4) out.push(["err", `В карточке ${n} предложений — нужно 1–3 вместе с «Чем ценно».`]);
+  if (t.why.trim() && isWater(p)) out.push(["err", "У озёр, рек и водохранилищ «Чем ценно» не пишем — оставьте пустым."]);
+  if (t.history.trim() && !lines(t.sources).length) out.push(["err", "К истории нужны источники — ссылки, по которым писали."]);
+  for (const s of lines(t.sources)) if (!/^https?:\/\//.test(s)) out.push(["err", `Источник должен быть ссылкой: «${s.slice(0, 40)}»`]);
+  if (!out.length) out.push(["ok", "Всё в порядке."]);
+  return out;
+}
+
+// ---- photos (the author's, from the repository) ----------------------------
+const photoUrls = {};
+async function photo(id) {
+  const c = D.covers[id];
+  if (!c) return null;
+  if (!photoUrls[id]) photoUrls[id] = gh(`/repos/${REPO}/contents/app/assets/photos/${c.file}?ref=main`, {}, "blob").then(URL.createObjectURL).catch(() => null);
+  return photoUrls[id];
+}
+
+// ---- screens ----------------------------------------------------------------
+const main = $("#main");
+let tab = "points", query = store.get("bt-query", ""), cat = "", only = "";
+
+function showPending() {
+  const n = Object.keys(drafts).length;
+  $("#pending").textContent = n ? `Не отправлено: ${n}` : "";
+  $("#send").hidden = !n || !TOKEN;
+}
+
+function listScreen() {
+  const cats = Object.values(D.cats);
+  main.innerHTML = `
+    <div class="filters">
+      <input id="q" placeholder="Поиск по названию или адресу" value="${esc(query)}">
+      <select id="cat"><option value="">Все категории</option>${cats.map(c => `<option value="${c.id}" ${c.id === cat ? "selected" : ""}>${esc(c.name.ru)}</option>`).join("")}</select>
+      <select id="only">
+        <option value="">Все места</option>
+        <option value="none" ${only === "none" ? "selected" : ""}>Без текста</option>
+        <option value="nohist" ${only === "nohist" ? "selected" : ""}>Без истории</option>
+        <option value="draft" ${only === "draft" ? "selected" : ""}>Мои неотправленные</option>
+      </select>
+    </div>
+    <div id="count" class="hint"></div><div id="rows"></div>`;
+  const draw = () => {
+    const q = query.trim().toLowerCase().replace(/ё/g, "е");
+    const shown = D.points.filter(p => {
+      const t = D.texts[p.id];
+      if (cat && !p.categories.includes(cat)) return false;
+      if (only === "none" && t?.short) return false;
+      if (only === "nohist" && t?.history) return false;
+      if (only === "draft" && !drafts[p.id]) return false;
+      return !q || (nameOf(p) + " " + addressOf(p)).toLowerCase().replace(/ё/g, "е").includes(q);
+    }).sort((a, b) => (b.wiki_views || 0) - (a.wiki_views || 0) || nameOf(a).localeCompare(nameOf(b), "ru"));
+    $("#count").textContent = `Мест: ${shown.length}`;
+    $("#rows").innerHTML = shown.map(p => {
+      const t = D.texts[p.id];
+      return `<div class="row" data-id="${p.id}">
+        <span class="tile" style="background:${catOf(p).color}"></span>
+        <div class="n"><div>${esc(nameOf(p))}</div><div class="a">${esc(addressOf(p))}</div></div>
+        ${drafts[p.id] ? '<span class="badge d">не отправлено</span>' : ""}
+        ${t?.history ? '<span class="badge g">история</span>' : t?.short ? '<span class="badge g">коротко</span>' : '<span class="badge">нет текста</span>'}
+      </div>`;
+    }).join("");
+  };
+  $("#q").oninput = e => { query = e.target.value; store.set("bt-query", query); draw(); };
+  $("#cat").onchange = e => { cat = e.target.value; draw(); };
+  $("#only").onchange = e => { only = e.target.value; draw(); };
+  $("#rows").onclick = e => { const r = e.target.closest(".row"); if (r) location.hash = "p=" + r.dataset.id; };
+  draw();
+}
+
+let view = "card";
+function editScreen(id) {
+  const p = D.byId[id];
+  if (!p) { location.hash = ""; return; }
+  const t = current(id);
+  const water = isWater(p);
+  main.innerHTML = `
+    <button class="plain" id="back">← К списку</button>
+    <div class="edit">
+      <div>
+        <h2 style="margin:8px 0 0">${esc(nameOf(p))}</h2>
+        <div class="hint">${esc(catOf(p).name.ru)}${addressOf(p) ? " · " + esc(addressOf(p)) : ""}</div>
+        <label class="f">Коротко <span class="hint">— что это за место, 1–2 предложения</span></label>
+        <textarea id="short" rows="3">${esc(t.short)}</textarea>
+        <label class="f">Чем ценно <span class="hint">— почему стоит приехать, одно предложение${water ? ". У водоёмов не пишем" : ""}</span></label>
+        <textarea id="why" rows="2" ${water ? "disabled" : ""}>${esc(t.why)}</textarea>
+        <label class="f">История <span class="hint">— абзацы через пустую строку; 2–5 минут чтения</span></label>
+        <textarea id="history" rows="12">${esc(t.history)}</textarea>
+        <label class="f">Интересные факты <span class="hint">— каждый с новой строки</span></label>
+        <textarea id="facts" rows="5">${esc(t.facts)}</textarea>
+        <label class="f">Источники <span class="hint">— ссылки, по которым писали, каждая с новой строки</span></label>
+        <textarea id="sources" rows="3" placeholder="https://">${esc(t.sources)}</textarea>
+        <ul class="checks" id="checks"></ul>
+        <p class="hint">Пишите своими словами по фактам, не копируйте чужие тексты. Правки сохраняются в этом браузере сразу; автору они уйдут по кнопке «Отправить автору» вверху.</p>
+        <button class="ghost" id="reset" ${drafts[id] ? "" : "hidden"}>Отменить мои правки этого места</button>
+      </div>
+      <div class="phone">
+        <div class="bar"><button data-v="card">Карточка</button><button data-v="detail">Подробнее</button></div>
+        <div class="screen" id="screen"></div>
+      </div>
+    </div>`;
+  $("#back").onclick = () => { location.hash = ""; };
+  const read = () => ({short: $("#short").value, why: water ? "" : $("#why").value, history: $("#history").value, facts: $("#facts").value, sources: $("#sources").value});
+  const refresh = () => {
+    const now = read();
+    $("#checks").innerHTML = checks(p, now).map(([k, m]) => `<li class="${k}">${k === "ok" ? "✓" : "⚠"} ${esc(m)}</li>`).join("");
+    drawPhone(p, now);
+  };
+  main.querySelectorAll("textarea").forEach(el => el.oninput = () => {
+    const now = read(), orig = current_original(id);
+    if (JSON.stringify(now) === JSON.stringify(orig)) delete drafts[id]; else drafts[id] = now;
+    saveDrafts();
+    $("#reset").hidden = !drafts[id];
+    refresh();
+  });
+  $("#reset").onclick = () => { if (confirm("Вернуть текст, который сейчас в приложении?")) { delete drafts[id]; saveDrafts(); editScreen(id); } };
+  main.querySelectorAll(".bar button").forEach(b => b.onclick = () => { view = b.dataset.v; refresh(); });
+  refresh();
+}
+function current_original(id) { const d = drafts[id]; delete drafts[id]; const o = current(id); if (d) drafts[id] = d; return o; }
+
+async function drawPhone(p, t) {
+  main.querySelectorAll(".bar button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+  const scr = $("#screen");
+  const tile = `<span class="tile" style="background:${catOf(p).color}"></span>`;
+  const has = t.history.trim() || lines(t.facts).length;
+  if (view === "card") {
+    scr.innerHTML = `<div class="map"></div><div class="sheet"><div class="grip"></div>
+      <div id="cover"></div>
+      <div class="ttl">${tile}<span>${esc(nameOf(p))}</span></div>
+      ${addressOf(p) ? `<p class="addr">${esc(addressOf(p))}</p>` : ""}
+      ${t.short.trim() ? `<p style="margin:12px 0 0">${esc(t.short)}</p>` : `<p class="empty" style="margin:12px 0 0">Здесь будет «Коротко»</p>`}
+      ${t.why.trim() ? `<p style="margin:6px 0 0"><b>Чем ценно:</b> ${esc(t.why)}</p>` : ""}
+      ${has ? `<div class="more">📖 Подробнее ›</div>` : ""}
+      <div class="btns"><span>В путь</span><span>В маршрут</span></div></div>`;
+    const url = await photo(p.id);
+    if (url && $("#cover")) $("#cover").innerHTML = `<img class="cover" src="${url}" alt="">`;
+  } else {
+    scr.innerHTML = `<div class="detail">
+      <div class="top">← ${esc(nameOf(p))}</div>
+      <div class="muted">${minutes(t)} мин чтения</div>
+      ${t.short.trim() ? `<p>${esc(t.short)}</p>` : ""}
+      ${t.why.trim() ? `<p><b>Чем ценно:</b> ${esc(t.why)}</p>` : ""}
+      ${t.history.trim() ? `<h3>История</h3>${paragraphs(t.history).map(x => `<p>${esc(x)}</p>`).join("")}` : `<p class="empty">Истории пока нет</p>`}
+      ${lines(t.facts).length ? `<h3>Интересные факты</h3><ul>${lines(t.facts).map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      ${(D.texts[p.id]?.old_photos || []).length ? `<h3>Как это место выглядело раньше</h3><p class="muted">${D.texts[p.id].old_photos.length} фото</p>` : ""}
+      ${lines(t.sources).length ? `<h3>Источники</h3>${lines(t.sources).map(s => `<div class="muted" style="word-break:break-all">${esc(s)}</div>`).join("")}` : ""}
+    </div>`;
+  }
+}
+
+function routesScreen() {
+  main.innerHTML = `<div class="box"><b>Маршруты</b><p class="hint">Правка названий и описаний маршрутов будет в следующей версии.</p></div>`;
+}
+
+// ---- sending: a branch, the file, a pull request -------------------------------
+async function send() {
+  const ids = Object.keys(drafts);
+  const bad = ids.filter(id => checks(D.byId[id], drafts[id]).some(([k]) => k === "err"));
+  if (bad.length) { alert("Сначала исправьте замечания у мест:\n" + bad.map(id => "• " + nameOf(D.byId[id])).join("\n")); return; }
+  const who = store.get("bt-name") || prompt("Как вас подписать в правках? (имя)") || "";
+  if (who) store.set("bt-name", who);
+  const btn = $("#send"); btn.disabled = true; btn.textContent = "Отправляю…";
+  try {
+    const mainRef = await gh(`/repos/${REPO}/git/ref/heads/main`);
+    const file = await gh(`/repos/${REPO}/contents/${FILES.texts}?ref=main`);
+    const data = JSON.parse(b64ToUtf8(file.content));
+    for (const id of ids) {
+      const t = drafts[id], old = data.places[id] || {};
+      const next = {short: {ru: t.short.trim()}};
+      if (t.why.trim()) next.why = {ru: t.why.trim()};
+      if (t.history.trim()) next.history = {ru: paragraphs(t.history).join("\n\n")};
+      if (lines(t.facts).length) next.facts = lines(t.facts).map(f => ({ru: f}));
+      if (old.old_photos) next.old_photos = old.old_photos;
+      if (lines(t.sources).length) next.sources = lines(t.sources);
+      next.status = "draft";
+      data.places[id] = next;
+    }
+    const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
+    const branch = `admin/${stamp}`;
+    await gh(`/repos/${REPO}/git/refs`, {method: "POST", body: JSON.stringify({ref: "refs/heads/" + branch, sha: mainRef.object.sha})});
+    const names = ids.map(id => nameOf(D.byId[id]));
+    await gh(`/repos/${REPO}/contents/${FILES.texts}`, {method: "PUT", body: JSON.stringify({
+      message: `Texts from the admin: ${ids.join(", ")}`, branch, sha: file.sha,
+      content: utf8ToB64(JSON.stringify(data, null, 1) + "\n"),
+    })});
+    const pr = await gh(`/repos/${REPO}/pulls`, {method: "POST", body: JSON.stringify({
+      title: `Тексты из админки: ${names.slice(0, 3).join(", ")}${names.length > 3 ? ` и ещё ${names.length - 3}` : ""}`,
+      head: branch, base: "main",
+      body: `Правка из админки${who ? " — " + who : ""}.\n\n` + ids.map(id => `- ${nameOf(D.byId[id])} (\`${id}\`)`).join("\n") +
+        "\n\nПосле слияния: `python tools/texts/build_texts.py` (или ночная работа сделает это сама).",
+    })});
+    for (const id of ids) D.texts[id] = data.places[id];
+    drafts = {}; saveDrafts();
+    alert("Отправлено! Автор посмотрит и примет правки.\n" + pr.html_url);
+    route();
+  } catch (e) {
+    alert("Не получилось отправить. Правки сохранены в браузере, попробуйте позже.\n\n" + e.message);
+  } finally { btn.disabled = false; btn.textContent = "Отправить автору"; }
+}
+
+// ---- sign-in and the author's set-up -----------------------------------------------
+function setupScreen() {
+  main.innerHTML = `<div class="box"><h2 style="margin-top:0">Настройка (для автора)</h2>
+    <p class="hint">Ключ GitHub (fine-grained, только репозиторий belarus-travel, права Contents и Pull requests: Read and write) и пароль для помощника. Ключ шифруется здесь, в браузере, и попадает только в ссылку.</p>
+    <label class="f">Ключ GitHub</label><input id="tok" type="password" autocomplete="off">
+    <label class="f">Пароль для помощника <span class="hint">— 4–5 слов, от 20 символов</span></label><input id="pw1" type="text" autocomplete="off">
+    <p id="msg"></p><button id="make">Сделать ссылку</button>
+    <div id="out" hidden><label class="f">Ссылка для помощника</label><textarea id="link" rows="4" readonly></textarea>
+    <button class="ghost" id="copy">Скопировать</button>
+    <p class="hint">Отправьте ссылку и пароль помощнику разными сообщениями. Пароль нельзя восстановить; при утечке удалите ключ на GitHub.</p></div></div>`;
+  $("#make").onclick = async () => {
+    const tok = $("#tok").value.trim(), pw = $("#pw1").value;
+    if (pw.length < 20 || pw.trim().split(/[\s\-_]+/).length < 4) { $("#msg").innerHTML = '<span class="err">Пароль короткий: нужно 4–5 слов, от 20 символов.</span>'; return; }
+    $("#msg").textContent = "Проверяю ключ…";
+    TOKEN = tok;
+    try { await gh(`/repos/${REPO}`); } catch (e) { TOKEN = null; $("#msg").innerHTML = `<span class="err">Ключ не подходит: ${esc(e.message)}</span>`; return; }
+    TOKEN = null;
+    const blob = await encryptToken(tok, pw);
+    $("#link").value = location.origin + location.pathname + "#k=" + blob;
+    $("#out").hidden = false; $("#msg").innerHTML = '<span class="ok">Готово.</span>';
+    $("#tok").value = "";
+  };
+  $("#copy").onclick = () => navigator.clipboard.writeText($("#link").value);
+}
+
+function loginScreen() {
+  const blob = store.get("bt-key");
+  if (!blob) {
+    main.innerHTML = `<div class="box"><b>Нужна ссылка от автора</b><p class="hint">Откройте ссылку, которую прислал автор приложения, — с ней появится вход по паролю.</p><p><a href="#setup">Настройка (для автора)</a></p></div>`;
+    return;
+  }
+  main.innerHTML = `<div class="box"><h2 style="margin-top:0">Вход</h2>
+    <label class="f">Пароль</label><input id="pw" type="password" autocomplete="current-password">
+    <p id="msg"></p><button id="go">Войти</button></div>`;
+  const go = async () => {
+    $("#msg").textContent = "Проверяю…";
+    try { TOKEN = await decryptToken(blob, $("#pw").value); }
+    catch { $("#msg").innerHTML = '<span class="err">Неверный пароль.</span>'; return; }
+    store.set("bt-token", TOKEN);
+    start();
+  };
+  $("#go").onclick = go;
+  $("#pw").onkeydown = e => { if (e.key === "Enter") go(); };
+  $("#pw").focus();
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  if (tab === "routes") return routesScreen();
+  if (h.startsWith("p=")) return editScreen(h.slice(2));
+  listScreen();
+}
+
+async function start() {
+  if (!TOKEN) return loginScreen();
+  main.innerHTML = '<p class="hint">Загружаю места…</p>';
+  try { await loadData(); }
+  catch (e) {
+    if (/GitHub 401/.test(e.message)) { store.del("bt-token"); TOKEN = null; main.innerHTML = '<div class="box err">Доступ закрыт автором. Попросите новую ссылку.</div>'; return; }
+    main.innerHTML = `<div class="box err">Не загрузилось: ${esc(e.message)}</div>`; return;
+  }
+  $("#tabs").hidden = false; $("#logout").hidden = false; showPending();
+  route();
+}
+
+// The link from the author: #k=… is remembered, then dropped from the address bar.
+if (location.hash.startsWith("#k=")) { store.set("bt-key", location.hash.slice(3)); store.del("bt-token"); TOKEN = null; history.replaceState(null, "", location.pathname); }
+window.addEventListener("hashchange", () => { if (location.hash === "#setup") setupScreen(); else if (TOKEN) route(); });
+$("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.tab; $("#tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); if (tab === "points") location.hash = ""; route(); };
+$("#send").onclick = send;
+$("#logout").onclick = () => { if (confirm("Выйти? Неотправленные правки останутся в этом браузере.")) { store.del("bt-token"); TOKEN = null; location.reload(); } };
+if (location.hash === "#setup") setupScreen(); else start();
+</script>
+</body>
+</html>
