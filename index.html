@@ -349,7 +349,11 @@ function routesScreen() {
 async function send() {
   const ids = Object.keys(drafts);
   const bad = ids.filter(id => checks(D.byId[id], drafts[id]).some(([k]) => k === "err"));
-  if (bad.length) { alert("Сначала исправьте замечания у мест:\n" + bad.map(id => "• " + nameOf(D.byId[id])).join("\n")); return; }
+  if (bad.length) {
+    alert("Пока нельзя отправить — исправьте:\n\n" + bad.map(id => "• " + nameOf(D.byId[id]) + ":\n" +
+      checks(D.byId[id], drafts[id]).filter(([k]) => k === "err").map(([, m]) => "   – " + m).join("\n")).join("\n"));
+    return;
+  }
   const who = store.get("bt-name") || prompt("Как вас подписать в правках? (имя)") || "";
   if (who) store.set("bt-name", who);
   const btn = $("#send"); btn.disabled = true; btn.textContent = "Отправляю…";
