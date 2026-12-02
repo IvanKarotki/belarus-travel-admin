@@ -388,14 +388,14 @@ function setupScreen() {
   main.innerHTML = `<div class="box"><h2 style="margin-top:0">Настройка (для автора)</h2>
     <p class="hint">Ключ GitHub (fine-grained, только репозиторий belarus-travel, права Contents и Pull requests: Read and write) и пароль для помощника. Ключ шифруется здесь, в браузере, и попадает только в ссылку.</p>
     <label class="f">Ключ GitHub</label><input id="tok" type="password" autocomplete="off">
-    <label class="f">Пароль для помощника <span class="hint">— 4–5 слов, от 20 символов</span></label><input id="pw1" type="text" autocomplete="off">
+    <label class="f">Пароль для помощника <span class="hint">— 4 слова и больше, от 16 символов</span></label><input id="pw1" type="text" autocomplete="off">
     <p id="msg"></p><button id="make">Сделать ссылку</button>
     <div id="out" hidden><label class="f">Ссылка для помощника</label><textarea id="link" rows="4" readonly></textarea>
     <button class="ghost" id="copy">Скопировать</button>
     <p class="hint">Отправьте ссылку и пароль помощнику разными сообщениями. Пароль нельзя восстановить; при утечке удалите ключ на GitHub.</p></div></div>`;
   $("#make").onclick = async () => {
     const tok = $("#tok").value.trim(), pw = $("#pw1").value;
-    if (pw.length < 20 || pw.trim().split(/[\s\-_]+/).length < 4) { $("#msg").innerHTML = '<span class="err">Пароль короткий: нужно 4–5 слов, от 20 символов.</span>'; return; }
+    if (pw.length < 16 || pw.trim().split(/[\s\-_]+/).length < 4) { $("#msg").innerHTML = '<span class="err">Пароль короткий: нужно 4 слова и больше, от 16 символов.</span>'; return; }
     $("#msg").textContent = "Проверяю ключ…";
     TOKEN = tok;
     try { await gh(`/repos/${REPO}`); } catch (e) { TOKEN = null; $("#msg").innerHTML = `<span class="err">Ключ не подходит: ${esc(e.message)}</span>`; return; }
